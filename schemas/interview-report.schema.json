@@ -1,0 +1,65 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "overallScore": { "type": "integer", "minimum": 0, "maximum": 100 },
+    "dimensions": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "professional": { "type": "integer", "minimum": 0, "maximum": 100 },
+        "communication": { "type": "integer", "minimum": 0, "maximum": 100 },
+        "jobFit": { "type": "integer", "minimum": 0, "maximum": 100 },
+        "star": { "type": "integer", "minimum": 0, "maximum": 100 }
+      },
+      "required": ["professional", "communication", "jobFit", "star"]
+    },
+    "summary": { "type": "string" },
+    "strengths": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "title": { "type": "string" },
+          "evidence": { "type": "string" }
+        },
+        "required": ["title", "evidence"]
+      }
+    },
+    "weaknesses": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "title": { "type": "string" },
+          "evidence": { "type": "string" },
+          "suggestion": { "type": "string" }
+        },
+        "required": ["title", "evidence", "suggestion"]
+      }
+    },
+    "answerReviews": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "questionNumber": { "type": "integer", "minimum": 1 },
+          "question": { "type": "string" },
+          "answer": { "type": "string" },
+          "assessment": { "type": "string" },
+          "improvedAnswer": { "type": "string" }
+        },
+        "required": ["questionNumber", "question", "answer", "assessment", "improvedAnswer"]
+      }
+    },
+    "nextSteps": {
+      "type": "array",
+      "items": { "type": "string" }
+    }
+  },
+  "required": ["overallScore", "dimensions", "summary", "strengths", "weaknesses", "answerReviews", "nextSteps"]
+}

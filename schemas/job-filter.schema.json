@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "keywords": { "type": "array", "items": { "type": "string" } },
+    "excludeKeywords": { "type": "array", "items": { "type": "string" } },
+    "companies": { "type": "array", "items": { "type": "string" } },
+    "excludeCompanies": { "type": "array", "items": { "type": "string" } },
+    "cities": { "type": "array", "items": { "type": "string" } },
+    "graduationYears": { "type": "array", "items": { "type": "string" } },
+    "degrees": { "type": "array", "items": { "type": "string" } },
+    "majors": { "type": "array", "items": { "type": "string" } },
+    "industries": { "type": "array", "items": { "type": "string" } },
+    "companyTypes": { "type": "array", "items": { "type": "string" } },
+    "batches": { "type": "array", "items": { "type": "string" } },
+    "writtenTest": {
+      "type": "string",
+      "enum": ["required", "not_required", "any"]
+    },
+    "sort": {
+      "type": "string",
+      "enum": ["relevance", "recent"]
+    },
+    "summary": { "type": "string" }
+  },
+  "required": [
+    "keywords",
+    "excludeKeywords",
+    "companies",
+    "excludeCompanies",
+    "cities",
+    "graduationYears",
+    "degrees",
+    "majors",
+    "industries",
+    "companyTypes",
+    "batches",
+    "writtenTest",
+    "sort",
+    "summary"
+  ],
+  "additionalProperties": false
+}

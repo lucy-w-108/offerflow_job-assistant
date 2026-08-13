@@ -1,0 +1,4 @@
+interface:
+  display_name: "模拟面试"
+  short_description: "主持岗位模拟面试并生成证据化评分、具体复盘和训练建议"
+  default_prompt: "Use $mock-interview to run a structured interview for the selected job."
