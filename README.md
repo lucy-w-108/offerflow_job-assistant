@@ -17,7 +17,7 @@ OfferFlow 是一个本地优先的求职工作台，把岗位筛选、收藏、�
 
 ## 配置教程
 
-项目当前适合在 macOS、Linux 或 Windows 的 WSL 2 环境中运行。除登录授权外，下面的配置都在终端完成。
+项目当前适合在 macOS、Linux 或 Windows 的 WSL 2 环境中运行。
 
 ### 1. 操作系统
 
@@ -33,11 +33,11 @@ OfferFlow 是一个本地优先的求职工作台，把岗位筛选、收藏、�
 
 ### 3. 克隆项目
 
-把下面 URL 中的 `OWNER/REPOSITORY` 替换为本仓库的实际路径：
+把下面的 `你的项目文件夹` 替换为实际路径：
 
 ```bash
-git clone https://github.com/OWNER/REPOSITORY.git offer_coming
-cd offer_coming
+git clone https://github.com/lucy-w-108/offerflow_job-assistant.git 你的项目文件夹
+cd 你的项目文件夹
 ```
 
 后续所有命令都在这个目录中执行。
@@ -63,13 +63,18 @@ codex login
 codex login status
 ```
 
-看到有效的登录方式后即可继续。若终端提示找不到 `codex`，请新开一个终端窗口后重试。
+### 5. 配置环境变量
 
-### 5. 安装依赖并启动
+```bash
+cp .env.example .env.local
+```
+
+### 6. 安装依赖并启动
 
 ```bash
 npm install
 npm run dev
+
 ```
 
 浏览器打开 [http://localhost:3000](http://localhost:3000)。首次启动会使用示例岗位初始化本地数据库；以后直接运行 `npm run dev` 即可继续使用。终端窗口需要保持开启，按 `Ctrl + C` 停止服务。
@@ -116,8 +121,7 @@ npm run dev
 
 ## 数据与隐私
 
-- 本地数据保存在 `data/offer-coming.db`，不会被 Git 提交。
-- `.env.local` 只保存在本机，请勿提交真实飞书链接或凭据。
+- 本地数据保存在 `data/offer-coming.db`。
 - Codex 以只读沙箱处理筛选和面试内容，不直接写入数据库，也不会获得网络访问权限。
 - Codex 暂时不可用时，岗位筛选和模拟面试会降级为有限的本地规则，已有数据仍可正常查看。
 
@@ -129,5 +133,4 @@ npm run import:feishu       # 增量同步飞书岗位
 npm run import:feishu:full  # 全量校准飞书岗位
 npm run build               # 检查生产构建
 npm test                    # 运行自动化测试
-npm run lint                # 检查代码规范
 ```
